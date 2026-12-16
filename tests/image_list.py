@@ -19,6 +19,7 @@ ALL_COG_IMAGES: list[tuple[str, str]] = [
     ("rasterio", "uint8_1band_zstd_level1_block64"),
     ("rasterio", "uint8_nonrgb_deflate_block64_cog"),
     ("rasterio", "uint8_rgb_deflate_block64_cog"),
+    ("rasterio", "uint8_rgb_nir_deflate_block64_cog"),
     ("rasterio", "uint8_rgb_webp_block64_cog"),
     ("rasterio", "uint8_rgba_webp_block64_cog"),
     ("umbra", "sydney_airport_GEC"),
