@@ -5,10 +5,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
+import rasterio
+from async_tiff.store import LocalStore
+from rasterio.enums import ColorInterp
+from rasterio.transform import from_origin
+
+from async_geotiff import GeoTIFF
 
 from .image_list import ALL_TEST_IMAGES
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from .conftest import LoadGeoTIFF, LoadRasterio
 
 
@@ -36,3 +44,26 @@ async def test_colorinterp(
         rasterio_colorinterp = rasterio_ds.colorinterp
 
     assert rasterio_colorinterp == colorinterp
+
+
+@pytest.mark.asyncio
+async def test_nir_colorinterp(tmp_path: Path) -> None:
+    path = tmp_path / "rgb_nir.tif"
+    colors = (ColorInterp.red, ColorInterp.green, ColorInterp.blue, ColorInterp.nir)
+    with rasterio.open(
+        path,
+        "w",
+        driver="GTiff",
+        width=16,
+        height=16,
+        count=4,
+        dtype="uint8",
+        crs="EPSG:4326",
+        transform=from_origin(0, 16, 1, 1),
+        tiled=True,
+        photometric="RGB",
+    ) as dst:
+        dst.colorinterp = colors
+
+    geotiff = await GeoTIFF.open(path.name, store=LocalStore(tmp_path))
+    assert geotiff.colorinterp == colors

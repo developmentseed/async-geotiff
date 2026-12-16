@@ -71,3 +71,4 @@ class ColorInterp(IntEnum):
     Y = 14
     Cb = 15
     Cr = 16
+    NIR = 20
