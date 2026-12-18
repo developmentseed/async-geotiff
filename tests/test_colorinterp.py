@@ -48,11 +48,11 @@ async def test_colorinterp(
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     "color",
-    [color for color in ColorInterp if color >= ColorInterp.pan],
+    [color for color in ColorInterp if color >= ColorInterp.Y],
     ids=lambda color: color.name,
 )
-async def test_spectral_colorinterp(tmp_path: Path, color: ColorInterp) -> None:
-    """Read each spectral and SAR band name as GDAL writes it."""
+async def test_gdal_colorinterp_name(tmp_path: Path, color: ColorInterp) -> None:
+    """Read each YCbCr, spectral and SAR band name as GDAL writes it."""
     with rasterio.open(
         tmp_path / "image.tif",
         "w",
