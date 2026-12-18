@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.5.2 - 2026-12-18
+## 0.6.0 - 2026-12-18
 
-This release requires affine v3.
+### Breaking Changes
+
+* fix: Require affine v3 and use `@` for matrix multiplication by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/192
 
 ### New Features
 
@@ -14,7 +16,6 @@ This release requires affine v3.
 * fix: Support parsing ESRI WKT String for ESRI-created custom CRS by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/165
 * fix: Support NIR and the other spectral and SAR color interpretations in GeoTIFFs by @rbavery in https://github.com/developmentseed/async-geotiff/pull/190
 * fix: Support GDAL's YCbCr color interpretation names by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/191
-* fix: Require affine v3 and use `@` for matrix multiplication by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/192
 
 ### Other
 
@@ -28,7 +29,7 @@ This release requires affine v3.
 * @ungaaaabungaaa made their first contribution in https://github.com/developmentseed/async-geotiff/pull/183
 * @rbavery made their first contribution in https://github.com/developmentseed/async-geotiff/pull/190
 
-**Full Changelog**: https://github.com/developmentseed/async-geotiff/compare/v0.5.1...v0.5.2
+**Full Changelog**: https://github.com/developmentseed/async-geotiff/compare/v0.5.1...v0.6.0
 
 ## 0.5.1 - 2026-05-18
 
