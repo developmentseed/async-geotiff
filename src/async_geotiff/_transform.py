@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from math import floor
-from typing import TYPE_CHECKING, Literal, NamedTuple, Protocol, cast
+from typing import TYPE_CHECKING, Literal, NamedTuple, Protocol
 
 from affine import Affine
 
@@ -34,7 +34,7 @@ def create_transform(
 
     # Offset transform by half pixel for point-interpreted rasters.
     if raster_type == RASTER_TYPE_PIXEL_IS_POINT:
-        affine = affine * Affine.translation(-0.5, -0.5)
+        affine = affine @ Affine.translation(-0.5, -0.5)
 
     return affine
 
@@ -126,20 +126,17 @@ class TransformMixin:
         width = self.width
         height = self.height
 
-        # TODO: remove explicit casts with affine v3
-        # https://github.com/developmentseed/async-geotiff/issues/123
-
         # non-rotated transform
         if tr.b == tr.d == 0:
-            c0x, c0y = cast("tuple[float, float]", tr * (0, 0))
-            c2x, c2y = cast("tuple[float, float]", tr * (width, height))
+            c0x, c0y = tr @ (0, 0)
+            c2x, c2y = tr @ (width, height)
             return BoundingBox(c0x, c2y, c2x, c0y)
 
         # Rotated transform
-        c0x, c0y = cast("tuple[float, float]", tr * (0, 0))
-        c1x, c1y = cast("tuple[float, float]", tr * (0, height))
-        c2x, c2y = cast("tuple[float, float]", tr * (width, height))
-        c3x, c3y = cast("tuple[float, float]", tr * (width, 0))
+        c0x, c0y = tr @ (0, 0)
+        c1x, c1y = tr @ (0, height)
+        c2x, c2y = tr @ (width, height)
+        c3x, c3y = tr @ (width, 0)
         xs = (c0x, c1x, c2x, c3x)
         ys = (c0y, c1y, c2y, c3y)
         return BoundingBox(min(xs), min(ys), max(xs), max(ys))
@@ -163,8 +160,7 @@ class TransformMixin:
 
         """
         inv_transform = ~self.transform
-        # Affine * (x, y) returns tuple[float, float] for 2D coordinates
-        col_frac, row_frac = inv_transform * (x, y)  # type: ignore[misc]
+        col_frac, row_frac = inv_transform @ (x, y)
 
         return (op(row_frac), op(col_frac))
 
@@ -219,4 +215,4 @@ class TransformMixin:
         else:
             raise ValueError(f"Invalid offset value: {offset}")
 
-        return self.transform * (c, r)
+        return self.transform @ (c, r)

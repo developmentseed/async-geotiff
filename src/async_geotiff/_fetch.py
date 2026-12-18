@@ -93,7 +93,7 @@ class FetchTileMixin:
             tile = await tile_fut
             tile_data = await tile.decode()
 
-        tile_transform = self.transform * Affine.translation(
+        tile_transform = self.transform @ Affine.translation(
             x * self.tile_width,
             y * self.tile_height,
         )
@@ -163,7 +163,7 @@ class FetchTileMixin:
             decoded_masks,
             strict=True,
         ):
-            tile_transform = self.transform * Affine.translation(
+            tile_transform = self.transform @ Affine.translation(
                 x * self.tile_width,
                 y * self.tile_height,
             )

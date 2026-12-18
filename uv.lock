@@ -8,14 +8,14 @@ resolution-markers = [
 
 [[package]]
 name = "affine"
-version = "3.0rc1"
+version = "3.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0f/fb/f339d7d6e0e5b0b42e5a5ffccf50e0d189c7ba8aefa027309112321bce6f/affine-3.0rc1.tar.gz", hash = "sha256:0334ebdc5aa9c2cf4fcb800a7a15993c93b18831061026fc16dc770b31d0c5ca", size = 73862, upload-time = "2026-01-27T00:23:32.058Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/63/e9/4a4480601992a529c5d0f406605f70ca59aeaef4a6f5ba8905cfde217d0b/affine-3.0.1.tar.gz", hash = "sha256:e1b3c38c5d4d3ef5024a182a6d1bf1e0c51ab221825781c741aeb4d0c079a7e2", size = 20981, upload-time = "2026-08-28T18:38:14.452Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/c1/6615f1fc3bd4189d378b74b39c3d88e839c99ddcdc83f6e5f2dbafd44522/affine-3.0rc1-py3-none-any.whl", hash = "sha256:2337f9816e2f6339502a71a280a033db74c56659f130bb05f7b294f06849004e", size = 10450, upload-time = "2026-01-27T00:23:30.733Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/87/e62f55c956b583380e7d2a71705dfd431ee32dd1689d50491ba0c610fc11/affine-3.0.1-py3-none-any.whl", hash = "sha256:cda3b303325e7bf2bf34817e68753a0d1c4cacbdd451fe67c4878dc2ecbaa540", size = 10887, upload-time = "2026-08-28T18:38:12.837Z" },
 ]
 
 [[package]]
@@ -64,7 +64,6 @@ morecantile = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "affine" },
     { name = "build" },
     { name = "ipykernel" },
     { name = "jsonschema" },
@@ -91,7 +90,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "affine", specifier = ">=2.4.0" },
+    { name = "affine", specifier = ">=3.0.0" },
     { name = "async-tiff", specifier = ">=0.7.2" },
     { name = "defusedxml", specifier = ">=0.7.1" },
     { name = "morecantile", marker = "extra == 'morecantile'", specifier = ">=7.0,<8.0" },
@@ -102,7 +101,6 @@ provides-extras = ["morecantile"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "affine", specifier = ">=3.0rc1" },
     { name = "build", specifier = ">=1.4.0" },
     { name = "ipykernel", specifier = ">=7.1.0" },
     { name = "jsonschema", specifier = ">=4.26.0" },

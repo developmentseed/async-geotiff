@@ -122,7 +122,7 @@ class Overview(ReadMixin, FetchTileMixin, TiledMixin, TransformMixin):
         scale_x = full_width / overview_width
         scale_y = full_height / overview_height
 
-        return full_transform * Affine.scale(scale_x, scale_y)
+        return full_transform @ Affine.scale(scale_x, scale_y)
 
     @property
     def width(self) -> int:

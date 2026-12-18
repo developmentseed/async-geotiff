@@ -109,7 +109,7 @@ async def read(
         output_mask=output_mask,
     )
 
-    window_transform = self.transform * Affine.translation(
+    window_transform = self.transform @ Affine.translation(
         win.col_off,
         win.row_off,
     )
