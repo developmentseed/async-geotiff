@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.5.2 - 2026-12-18
+
+This release requires affine v3.
+
+### New Features
+
+* feat: Table-driven GeoKey to CRS builder by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/182
+* feat: Summarize `RasterArray` metadata in repr by @ungaaaabungaaa in https://github.com/developmentseed/async-geotiff/pull/183
+
+### Fixes
+
+* fix: Support parsing ESRI WKT String for ESRI-created custom CRS by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/165
+* fix: Support NIR and the other spectral and SAR color interpretations in GeoTIFFs by @rbavery in https://github.com/developmentseed/async-geotiff/pull/190
+* fix: Support GDAL's YCbCr color interpretation names by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/191
+* fix: Require affine v3 and use `@` for matrix multiplication by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/192
+
+### Other
+
+* chore: Update ruff rules for latest ruff by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/171
+* test: Add the CRS conformance suite from geotiff-test-data by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/181
+* ci: Lock action dependencies with a workflow lockfile by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/186
+* ci: Run the PR title check on pull_request by @lhoupert in https://github.com/developmentseed/async-geotiff/pull/187
+
+### New Contributors
+
+* @ungaaaabungaaa made their first contribution in https://github.com/developmentseed/async-geotiff/pull/183
+* @rbavery made their first contribution in https://github.com/developmentseed/async-geotiff/pull/190
+
+**Full Changelog**: https://github.com/developmentseed/async-geotiff/compare/v0.5.1...v0.5.2
+
 ## 0.5.1 - 2026-05-18
 
 * feat: Add new `Store` protocol defined in this package by @kylebarron in https://github.com/developmentseed/async-geotiff/pull/161
