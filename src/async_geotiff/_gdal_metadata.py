@@ -50,8 +50,11 @@ LOWER_CASE_COLORINTERP_MAPPING: dict[str, ColorInterp] = {}
 for color in ColorInterp:
     LOWER_CASE_COLORINTERP_MAPPING[color.name.lower()] = color
 
-# GDAL writes this name with no underscore.
+# GDAL writes these names in another form than the enum.
 LOWER_CASE_COLORINTERP_MAPPING["otherir"] = ColorInterp.OTHER_IR
+LOWER_CASE_COLORINTERP_MAPPING["ycbcr_y"] = ColorInterp.Y
+LOWER_CASE_COLORINTERP_MAPPING["ycbcr_cb"] = ColorInterp.Cb
+LOWER_CASE_COLORINTERP_MAPPING["ycbcr_cr"] = ColorInterp.Cr
 
 
 def parse_gdal_metadata(  # noqa: C901
