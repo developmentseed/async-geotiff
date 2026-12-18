@@ -5,10 +5,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
+import rasterio
+from async_tiff.store import LocalStore
+from rasterio.enums import ColorInterp
+
+from async_geotiff import GeoTIFF
 
 from .image_list import ALL_TEST_IMAGES
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from .conftest import LoadGeoTIFF, LoadRasterio
 
 
@@ -36,3 +43,32 @@ async def test_colorinterp(
         rasterio_colorinterp = rasterio_ds.colorinterp
 
     assert rasterio_colorinterp == colorinterp
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "color",
+    [color for color in ColorInterp if color >= ColorInterp.pan],
+    ids=lambda color: color.name,
+)
+async def test_spectral_colorinterp(tmp_path: Path, color: ColorInterp) -> None:
+    """Read each spectral and SAR band name as GDAL writes it."""
+    with rasterio.open(
+        tmp_path / "image.tif",
+        "w",
+        driver="GTiff",
+        width=64,
+        height=64,
+        count=1,
+        dtype="uint8",
+        crs="EPSG:4326",
+        transform=rasterio.transform.from_origin(0, 0, 0.01, 0.01),
+        tiled=True,
+        blockxsize=64,
+        blockysize=64,
+    ) as dst:
+        dst.colorinterp = [color]
+
+    geotiff = await GeoTIFF.open("image.tif", store=LocalStore(tmp_path))
+
+    assert geotiff.colorinterp == (color,)
