@@ -21,7 +21,7 @@ classifiers = [
 ]
 keywords = ["geotiff", "tiff", "async", "cog", "raster", "gis"]
 dependencies = [
-    "affine>=2.4.0",
+    "affine>=3.0.0",
     "async-tiff>=0.7.2",
     "defusedxml>=0.7.1",
     "numpy>=2.0",
@@ -40,7 +40,6 @@ morecantile = ["morecantile>=7.0,<8.0"]
 
 [dependency-groups]
 dev = [
-    "affine>=3.0rc1",
     "build>=1.4.0",
     "ipykernel>=7.1.0",
     "jsonschema>=4.26.0",
@@ -81,9 +80,6 @@ extend-exclude = ["fixtures"]
 
 [[tool.mypy.overrides]]
 module = [
-    # Should be fixed in affine 3.0
-    # https://github.com/rasterio/affine/issues/135
-    "affine.*",
     "async_tiff.store.*",
     "rasterio.*",
 ]

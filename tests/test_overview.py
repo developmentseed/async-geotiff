@@ -26,7 +26,7 @@ async def test_overview_transform(
 
         overviews = rasterio_ds.overviews(1)
         overview_level = overviews[0]
-        decimated_transform = rasterio_ds.transform * Affine.scale(overview_level)
+        decimated_transform = rasterio_ds.transform @ Affine.scale(overview_level)
 
         assert ovr.transform == decimated_transform
 
