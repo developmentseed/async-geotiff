@@ -50,6 +50,9 @@ LOWER_CASE_COLORINTERP_MAPPING: dict[str, ColorInterp] = {}
 for color in ColorInterp:
     LOWER_CASE_COLORINTERP_MAPPING[color.name.lower()] = color
 
+# GDAL writes this name with no underscore.
+LOWER_CASE_COLORINTERP_MAPPING["otherir"] = ColorInterp.OTHER_IR
+
 
 def parse_gdal_metadata(  # noqa: C901
     gdal_metadata: str | None,
