@@ -132,7 +132,15 @@ class RasterArray(TransformMixin):
             return MaskedArray(self.data, mask=mask)
 
         if self.nodata is not None:
-            return np.ma.masked_equal(self.data, self.nodata)
+            # NaN never compares equal, not even to itself. For any other value, compare
+            # with the Python float directly so that NumPy casts it to the dtype of
+            # `data`: a nodata of 0.1 must match float32 pixels.
+            mask = (
+                np.isnan(self.data)
+                if np.isnan(self.nodata)
+                else self.data == self.nodata
+            )
+            return MaskedArray(self.data, mask=mask, fill_value=self.nodata)
 
         if self._alpha_band_idx is not None:
             alpha_band = self.data[self._alpha_band_idx]

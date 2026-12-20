@@ -6,6 +6,9 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import pytest
+import rasterio
+from async_tiff.store import LocalStore
+from rasterio.transform import from_origin
 from rasterio.windows import Window
 
 import async_geotiff
@@ -14,6 +17,8 @@ from async_geotiff.exceptions import WindowError
 from .image_list import ALL_COG_IMAGES, ALL_DATA_IMAGES
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from .conftest import LoadGeoTIFF, LoadRasterio
 
 
@@ -191,3 +196,38 @@ async def test_read_full_as_masked(
     np.testing.assert_array_equal(masked_array.data, rasterio_data.data)
     assert masked_array.shape == rasterio_data.shape
     assert masked_array.dtype == rasterio_data.dtype
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("nodata", [np.nan, 0.1, -9999.0])
+async def test_read_as_masked_float_nodata(tmp_path: Path, nodata: float) -> None:
+    """Float nodata values are matched in the dtype of the data, including NaN."""
+    data = np.arange(32 * 32, dtype=np.float32).reshape(32, 32)
+    data[:4] = nodata
+    path = tmp_path / "nodata.tif"
+    with rasterio.open(
+        path,
+        "w",
+        driver="GTiff",
+        width=32,
+        height=32,
+        count=1,
+        dtype=data.dtype,
+        crs="EPSG:32633",
+        transform=from_origin(500_000, 5_000_000, 10, 10),
+        nodata=nodata,
+        tiled=True,
+        blockxsize=16,
+        blockysize=16,
+    ) as dst:
+        dst.write(data, 1)
+
+    geotiff = await async_geotiff.GeoTIFF.open(path.name, store=LocalStore(tmp_path))
+    masked_array = (await geotiff.read()).as_masked()
+
+    with rasterio.open(path) as src:
+        rasterio_data = src.read(masked=True)
+
+    assert masked_array.mask.sum() == 4 * 32
+    np.testing.assert_array_equal(masked_array.mask, rasterio_data.mask)
+    np.testing.assert_equal(masked_array.fill_value, rasterio_data.fill_value)
