@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import numpy as np
 import pytest
 import rasterio
 from async_tiff.store import LocalStore
@@ -72,3 +73,41 @@ async def test_gdal_colorinterp_name(tmp_path: Path, color: ColorInterp) -> None
     geotiff = await GeoTIFF.open("image.tif", store=LocalStore(tmp_path))
 
     assert geotiff.colorinterp == (color,)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("count", "dtype"),
+    [(2, "uint8"), (3, "uint8"), (2, "float32")],
+)
+async def test_gray_alpha(tmp_path: Path, count: int, dtype: str) -> None:
+    """Find the alpha band of a gray image from its ExtraSamples tag."""
+    data = np.full((count, 64, 64), 200, dtype=dtype)
+    data[1, :32] = 0
+    path = tmp_path / "image.tif"
+    with rasterio.open(
+        path,
+        "w",
+        driver="GTiff",
+        width=64,
+        height=64,
+        count=count,
+        dtype=dtype,
+        crs="EPSG:4326",
+        transform=rasterio.transform.from_origin(0, 0, 0.01, 0.01),
+        tiled=True,
+        blockxsize=64,
+        blockysize=64,
+        photometric="MINISBLACK",
+        alpha="YES",
+    ) as dst:
+        dst.write(data)
+
+    geotiff = await GeoTIFF.open(path.name, store=LocalStore(tmp_path))
+    masked_array = (await geotiff.read()).as_masked()
+
+    with rasterio.open(path) as src:
+        assert geotiff.colorinterp == src.colorinterp
+        rasterio_mask = np.ma.getmaskarray(src.read(masked=True))
+
+    np.testing.assert_array_equal(np.ma.getmaskarray(masked_array), rasterio_mask)
