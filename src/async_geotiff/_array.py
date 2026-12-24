@@ -134,7 +134,13 @@ class RasterArray(TransformMixin):
         if self.nodata is not None:
             return np.ma.masked_equal(self.data, self.nodata)
 
-        if self._alpha_band_idx is not None:
+        # GDAL only masks by a uint8 or uint16 alpha band that is the last of 2 or 4
+        # bands.
+        if (
+            self.count in (2, 4)
+            and self._alpha_band_idx == self.count - 1
+            and self.data.dtype in ("uint8", "uint16")
+        ):
             alpha_band = self.data[self._alpha_band_idx]
             single_band_mask = alpha_band == np.iinfo(alpha_band.dtype).min
             mask = np.broadcast_to(
